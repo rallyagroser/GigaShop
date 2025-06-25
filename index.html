@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menú Lateral | Gigashop</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+    <nav class="site-nav"><button class="sidebar-toggle"><span class="material-symbols-rounded">menu</span></button></nav>
+    <div class="container">
+        <aside class="sidebar collapsed">
+            <div class="sidebar-header">
+                <img src="recursos/gigashop-logo.png" alt="Gigashop" class="header-logo" />
+                <button class="sidebar-toggle"><span class="material-symbols-rounded">chevron_left</span></button>
+            </div>
+            <div class="sidebar-content">
+                <form action="#" class="search-form">
+                    <span class="material-symbols-rounded">search</span>
+                    <input type="search" placeholder="Buscar..." required />
+                </form>
+                <ul class="menu-list">
+                    <li class="menu-item"><a href="#" class="menu-link active" data-target="page-nosotros"><span class="material-symbols-rounded">group</span><span class="menu-label">Nosotros</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link" data-target="page-laptops"><span class="material-symbols-rounded">laptop_mac</span><span class="menu-label">Laptops</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link" data-target="page-smartphones"><span class="material-symbols-rounded">phone_iphone</span><span class="menu-label">Smartphones</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link" data-target="page-audio"><span class="material-symbols-rounded">headphones</span><span class="menu-label">Audio</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link" data-target="page-smartwatches"><span class="material-symbols-rounded">watch</span><span class="menu-label">Smartwatches</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link" data-target="page-accesorios"><span class="material-symbols-rounded">stadia_controller</span><span class="menu-label">Accesorios</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link" data-target="page-ofertas"><span class="material-symbols-rounded">sell</span><span class="menu-label">Ofertas</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link" data-target="page-contactenos"><span class="material-symbols-rounded">contact_page</span><span class="menu-label">Contáctenos</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link" data-target="page-configuracion"><span class="material-symbols-rounded">settings</span><span class="menu-label">Configuración</span></a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <button class="theme-toggle">
+                    <div class="theme-label"><span class="theme-icon material-symbols-rounded">dark_mode</span><span class="theme-text">Modo Oscuro</span></div>
+                    <div class="theme-toggle-track"><div class="theme-toggle-indicator"></div></div>
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <div id="page-nosotros" class="content-page active">
+          <div class="welcome-card">
+            <img src="recursos/gigashop-logo.png" alt="Logo Gigashop en grande" class="welcome-logo">
+            <h1 class="page-title">Nuestra Historia: Pasión por la Tecnología</h1>
+            <p class="welcome-text">
+              Gigashop nació de un sueño compartido entre tres ingenieros de sistemas aquí, en el corazón de Nicaragua. Tres amigos unidos por una misma pasión arrolladora: la tecnología que impulsa el futuro.
+              <br><br>
+              Como entusiastas, sabíamos lo frustrante que podía ser buscar dispositivos de vanguardia y no encontrarlos con el respaldo, la garantía y el conocimiento experto que merecíamos. Vimos una oportunidad no solo de negocio, sino de servicio a nuestra comunidad tecnológica.
+              <br><br>    
+              Por eso creamos Gigashop. No somos solo una tienda; somos tus asesores de confianza. Cada laptop, smartphone y accesorio en nuestro catálogo es seleccionado con el ojo crítico de un ingeniero, asegurando que solo ofrecemos productos que nosotros mismos usaríamos. Queremos que sientas la emoción y la seguridad de tener la mejor tecnología en tus manos.
+              <br><br>
+              Gracias por ser parte de nuestra historia. Somos tus aliados en el mundo digital.
+            </p>
+          </div>
+        </div>	
+
+            <div id="page-laptops" class="content-page">
+                <h1 class="page-title">Laptops</h1>
+                <div class="product-grid">
+                    <div class="product-card" 
+                         data-name="Laptop Ultradelgada X1" 
+                         data-price="$1,899.00" 
+                         data-img="recursos/laptop_main.png" 
+                         data-colors='["#333", "#silver"]'
+                         data-desc="Diseño revolucionario con un rendimiento sin precedentes. La Laptop Ultradelgada X1 combina un chasis de magnesio increíblemente ligero con la potencia del último procesador Intel Core Ultra 9, perfecta para profesionales creativos y usuarios exigentes."
+                         data-features='[
+                            {"size": "tall", "title": "Ultraligera de sólo 980g¹", "image": "recursos/feature_laptop.png"},
+                            {"size": "normal", "title": "Pantalla OLED flexible²", "image": "recursos/feature_screen.png"},
+                            {"size": "normal", "title": "Procesador Intel® Core™ Ultra 9³", "image": "recursos/feature_intel.png"},
+                            {"size": "normal", "title": "Súper Dispositivo⁴", "image": "recursos/feature_superdevice.png"},
+                            {"size": "normal", "title": "Super Turbo", "image": "recursos/turbo.svg"},
+                            {"size": "normal", "title": "Conferencia Inteligente", "image": "recursos/feature_conference.png"}
+                         ]'>
+                        <img src="recursos/laptop_main.png" alt="Laptop Ultradelgada" class="product-image">
+                        <h3 class="product-name">Laptop Ultradelgada X1</h3>
+                        <p class="product-price">$1,899.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #333;"></span>
+                            <span class="color-swatch" style="background-color: silver;"></span>
+                        </div>
+                    </div>
+
+                    <div class="product-card" 
+                         data-name="Laptop Ultradelgada X1" 
+                         data-price="$1,899.00" 
+                         data-img="recursos/laptop_main.png" 
+                         data-colors='["#333", "#silver"]'
+                         data-desc="Diseño revolucionario con un rendimiento sin precedentes. La Laptop Ultradelgada X1 combina un chasis de magnesio increíblemente ligero con la potencia del último procesador Intel Core Ultra 9, perfecta para profesionales creativos y usuarios exigentes."
+                         data-features='[
+                            {"size": "tall", "title": "Ultraligera de sólo 980g¹", "image": "recursos/feature_laptop.png"},
+                            {"size": "normal", "title": "Pantalla OLED flexible²", "image": "recursos/feature_screen.png"},
+                            {"size": "normal", "title": "Procesador Intel® Core™ Ultra 9³", "image": "recursos/feature_intel.png"},
+                            {"size": "normal", "title": "Súper Dispositivo⁴", "image": "recursos/feature_superdevice.png"},
+                            {"size": "normal", "title": "Super Turbo", "image": "recursos/turbo.svg"},
+                            {"size": "normal", "title": "Conferencia Inteligente", "image": "recursos/feature_conference.png"}
+                         ]'>
+                        <img src="recursos/laptop_main.png" alt="Laptop Ultradelgada" class="product-image">
+                        <h3 class="product-name">Laptop Ultradelgada X1</h3>
+                        <p class="product-price">$1,899.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #333;"></span>
+                            <span class="color-swatch" style="background-color: silver;"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div id="page-smartphones" class="content-page">
+                <h1 class="page-title">Smartphones</h1>
+                <div class="product-grid">
+                    <div class="product-card" data-name="Quantum X 5G" data-price="$950.00" data-img="recursos/phone1.png" data-colors='["#2c3e50", "#ecf0f1", "#d35400"]' data-desc="El futuro de la comunicación móvil. El Quantum X cuenta con una cámara de 200MP, pantalla de 144Hz y el procesador más rápido del mercado para una fluidez total.">
+                        <img src="recursos/phone1.png" alt="Quantum X 5G" class="product-image">
+                        <h3 class="product-name">Quantum X 5G</h3>
+                        <p class="product-price">$950.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #2c3e50;"></span>
+                            <span class="color-swatch" style="background-color: #ecf0f1;"></span>
+                            <span class="color-swatch" style="background-color: #d35400;"></span>
+                        </div>
+                    </div>
+                    <div class="product-card" data-name="Pixel Pro" data-price="$799.00" data-img="recursos/phone2.png" data-colors='["#000", "#fff"]' data-desc="La cámara inteligente que cabe en tu bolsillo. Pixel Pro utiliza IA para capturar fotos perfectas en cualquier condición de luz, con una batería que se adapta a tu uso.">
+                        <img src="recursos/phone2.png" alt="Pixel Pro" class="product-image">
+                        <h3 class="product-name">Pixel Pro</h3>
+                        <p class="product-price">$799.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #000;"></span>
+                            <span class="color-swatch" style="background-color: #fff;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-audio" class="content-page">
+                <h1 class="page-title">Audio</h1>
+                <div class="product-grid">
+                    <div class="product-card" data-name="Aura Buds Pro" data-price="$199.00" data-img="recursos/audio1.png" data-colors='["#1a1a1a", "#f0f0f0", "#a4c2f4"]' data-desc="Sumérgete en el sonido. Los Aura Buds Pro ofrecen cancelación de ruido activa líder en su clase, audio espacial y un ajuste tan cómodo que olvidarás que los llevas puestos.">
+                        <img src="recursos/audio1.png" alt="Aura Buds Pro" class="product-image">
+                        <h3 class="product-name">Aura Buds Pro</h3>
+                        <p class="product-price">$199.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #1a1a1a;"></span>
+                            <span class="color-swatch" style="background-color: #f0f0f0;"></span>
+                            <span class="color-swatch" style="background-color: #a4c2f4;"></span>
+                        </div>
+                    </div>
+                    <div class="product-card" data-name="SoundWave Max" data-price="$249.00" data-img="recursos/audio2.png" data-colors='["#333", "#e0e0e0"]' data-desc="El parlante portátil que anima cualquier fiesta. SoundWave Max tiene bajos potentes, es resistente al agua y ofrece hasta 24 horas de reproducción continua.">
+                        <img src="recursos/audio2.png" alt="SoundWave Max" class="product-image">
+                        <h3 class="product-name">SoundWave Max</h3>
+                        <p class="product-price">$249.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #333;"></span>
+                            <span class="color-swatch" style="background-color: #e0e0e0;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-smartwatches" class="content-page">
+                <h1 class="page-title">Smartwatches</h1>
+                <div class="product-grid">
+                    <div class="product-card" data-name="ChronoFit Series 9" data-price="$450.00" data-img="recursos/watch1.png" data-colors='["#5a5a5a", "#f5f5dc", "#1e3a5f"]' data-desc="Tu compañero definitivo de salud y fitness. El ChronoFit Series 9 mide tu oxígeno en sangre, realiza electrocardiogramas y te mantiene conectado sin necesidad de tu teléfono.">
+                        <img src="recursos/watch1.png" alt="ChronoFit Series 9" class="product-image">
+                        <h3 class="product-name">ChronoFit Series 9</h3>
+                        <p class="product-price">$450.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #5a5a5a;"></span>
+                            <span class="color-swatch" style="background-color: #f5f5dc;"></span>
+                            <span class="color-swatch" style="background-color: #1e3a5f;"></span>
+                        </div>
+                    </div>
+                    <div class="product-card" data-name="Elegance GT" data-price="$350.00" data-img="recursos/watch2.png" data-colors='["#4a4a4a", "#d2b48c"]' data-desc="Estilo clásico, tecnología moderna. El Elegance GT combina un diseño de titanio y cristal de zafiro con funciones inteligentes y una batería de hasta 2 semanas de duración.">
+                        <img src="recursos/watch2.png" alt="Elegance GT" class="product-image">
+                        <h3 class="product-name">Elegance GT</h3>
+                        <p class="product-price">$350.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #4a4a4a;"></span>
+                            <span class="color-swatch" style="background-color: #d2b48c;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="page-accesorios" class="content-page">
+                <h1 class="page-title">Accesorios</h1>
+                <div class="product-grid">
+                    <div class="product-card" data-name="Teclado Mecánico K-Pro" data-price="$120.00" data-img="recursos/accesorio1.png" data-colors='["#2d2d2d", "#fff"]' data-desc="Precisión y velocidad para gamers y profesionales. Switches mecánicos personalizables, iluminación RGB y un diseño de aluminio robusto.">
+                        <img src="recursos/accesorio1.png" alt="Teclado Mecánico K-Pro" class="product-image">
+                        <h3 class="product-name">HUAWEI Wifi Mesh X1 Pro</h3>
+                        <p class="product-price">$120.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #2d2d2d;"></span>
+                            <span class="color-swatch" style="background-color: #fff;"></span>
+                        </div>
+                    </div>
+                    <div class="product-card" data-name="PowerBank Ultra 20K" data-price="$60.00" data-img="recursos/accesorio2.png" data-colors='["#000"]' data-desc="Energía para todos tus dispositivos. Con 20,000mAh de capacidad y carga rápida de 65W, este PowerBank puede cargar tu laptop, tablet y teléfono simultáneamente.">
+                        <img src="recursos/accesorio2.png" alt="PowerBank Ultra 20K" class="product-image">
+                        <h3 class="product-name">PowerBank Ultra 20K</h3>
+                        <p class="product-price">$60.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #000;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="page-ofertas" class="content-page">
+                <h1 class="page-title">🔥 Ofertas Imperdibles</h1>
+                <div class="product-grid">
+                    
+                    <div class="offer-card">
+                        <div class="offer-badge">¡OFERTA!</div>
+                        <img src="recursos/phone2.png" alt="Pixel Pro en oferta" class="product-image">
+                        <h3 class="product-name">Pixel Pro</h3>
+                        <div class="offer-prices">
+                            <span class="old-price">$799.00</span>
+                            <span class="new-price">$649.00</span>
+                        </div>
+                        <p class="offer-description">Aprovecha y llévate la mejor cámara inteligente con un descuento especial por tiempo limitado.</p>
+                    </div>
+
+                    <div class="offer-card">
+                        <div class="offer-badge">-25% DTO.</div>
+                        <img src="recursos/accesorio1.png" alt="Teclado Mecánico en oferta" class="product-image">
+                        <h3 class="product-name">Teclado Mecánico K-Pro</h3>
+                        <div class="offer-prices">
+                            <span class="old-price">$120.00</span>
+                            <span class="new-price">$90.00</span>
+                        </div>
+                        <p class="offer-description">Mejora tu setup de gaming o trabajo con este teclado mecánico a un precio increíble.</p>
+                    </div>
+
+                </div>
+            </div>
+            <div id="page-contactenos" class="content-page">
+                <h1 class="page-title">Contáctenos</h1>
+                <div class="contact-grid">
+                    <div class="contact-info-card card">
+                        <h2>Información de la Tienda</h2>
+                        <p><strong>Dirección:</strong> De la Iglesia La Recolección, 2 cuadras al lago, León, Nicaragua</p>
+                        <p><strong>Teléfono:</strong> +505 8888 8888</p>
+                        <p><strong>Email:</strong> ventas@gigashop.com.ni</p>
+                        <div class="social-icons">
+                            <a href="#" title="Facebook"><img src="recursos/facebook.svg" alt="Facebook"></a>
+                            <a href="#" title="Instagram"><img src="recursos/instagram.svg" alt="Instagram"></a>
+                            <a href="#" title="WhatsApp"><img src="recursos/whatsapp.svg" alt="WhatsApp"></a>
+                        </div>
+                    </div>
+                    <div class="contact-video-card card">
+                        <h2>Nuestra Tienda en Acción</h2>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="contact-map-card card">
+                        <h2>Encuéntranos Aquí</h2>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.875323215918!2d-86.8816386851868!3d12.43228999141973!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f7151b4c3983285%3A0x28a3c89b0b301b2d!2sIglesia%20de%20la%20Recolecci%C3%B3n!5e0!3m2!1ses-419!2sni!4v1661456795813!5m2!1ses-419!2sni" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-configuracion" class="content-page"><h1 class="page-title">Configuración</h1><div class="card"><p>Próximamente...</p></div></div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <div id="product-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close">×</span>
+            <img src="" alt="Imagen de Producto" id="modal-img" class="modal-image">
+            <h2 id="modal-name" class="modal-name"></h2>
+            <p id="modal-price" class="modal-price"></p>
+            <div id="modal-colors" class="modal-colors"></div>
+            <p id="modal-desc" class="modal-desc"></p>
+
+            <hr id="modal-divider" class="modal-divider">
+            <div id="modal-features-grid" class="features-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

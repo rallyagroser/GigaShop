@@ -1,0 +1,708 @@
+/* Importando Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+:root {
+  /* Colores del tema claro */
+  --color-text-primary: #1F2936;
+  --color-text-placeholder: #798EAE;
+  --color-bg-primary: #f9fafb;
+  --color-bg-secondary: #ECECFD;
+  --color-bg-sidebar: #FFFFFF;
+  --color-border-hr: #E2E8F0;
+  --color-hover-primary: #695CFE;
+  --color-hover-secondary: #e2e2fb;
+  --color-shadow: rgba(0, 0, 0, 0.05);
+}
+body.dark-theme {
+  /* Colores del tema oscuro */
+  --color-text-primary: #F1F5F9;
+  --color-text-placeholder: #A6B7D2;
+  --color-bg-primary: #111827;
+  --color-bg-secondary: #3D4859;
+  --color-bg-sidebar: #1f2937;
+  --color-border-hr: #3B475C;
+  --color-hover-secondary: #48566a;
+  --color-shadow: rgba(0, 0, 0, 0.3);
+}
+body {
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+}
+
+/* --- ANIMACIÓN DEL LOGO --- */
+@keyframes entrada-elegante-logo {
+  0% {
+    transform: scale(0.8);
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.1));
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 10px 15px rgba(105, 92, 254, 0.4));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+    opacity: 1;
+  }
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  width: 270px;
+  height: 100vh;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  background: var(--color-bg-sidebar);
+  border-right: 1px solid var(--color-border-hr);
+  box-shadow: 0 3px 9px var(--color-shadow);
+  transition: width 0.4s ease;
+}
+.sidebar.collapsed {
+  width: 90px;
+}
+.sidebar .sidebar-header {
+  padding: 20px 18px;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border-hr);
+}
+.sidebar-header .header-logo {
+  width: 46px;
+  height: 46px;
+  display: block;
+  object-fit: contain;
+  border-radius: 50%;
+  transition: opacity 0.4s ease, transform 0.3s ease, filter 0.3s ease;
+  /* Aplicando la animación de entrada */
+  animation: entrada-elegante-logo 1.5s ease-out forwards;
+}
+
+.sidebar-header .header-logo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 15px 20px rgba(105, 92, 254, 0.5));
+}
+
+.sidebar.collapsed .header-logo {
+  opacity: 0;
+  pointer-events: none;
+}
+.site-nav .sidebar-toggle,
+.sidebar-header .sidebar-toggle {
+  height: 40px;
+  width: 40px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  position: absolute;
+  right: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  transition: 0.4s ease;
+}
+.site-nav .sidebar-toggle:hover,
+.sidebar-header .sidebar-toggle:hover {
+  background: var(--color-hover-secondary);
+}
+.sidebar.collapsed .sidebar-header .sidebar-toggle {
+  transform: translateX(-2px);
+  height: 48px;
+  width: 50px;
+}
+.sidebar-header .sidebar-toggle span {
+  font-size: 1.75rem;
+  transition: transform 0.4s ease;
+}
+.sidebar.collapsed .sidebar-toggle span {
+  transform: rotate(180deg);
+}
+.sidebar .sidebar-content {
+  flex: 1;
+  padding: 20px 18px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-placeholder) transparent;
+}
+.sidebar.collapsed .sidebar-content {
+  scrollbar-width: none;
+}
+.sidebar-content .search-form {
+  border-radius: 8px;
+  min-height: 48px;
+  margin: 5px 0 20px;
+  align-items: center;
+  display: flex;
+  padding: 0 15px;
+  white-space: nowrap;
+  background: var(--color-bg-secondary);
+  transition: 0.4s ease;
+}
+.sidebar.collapsed .search-form:hover {
+  cursor: pointer;
+}
+.sidebar-content .search-form:focus-within,
+.sidebar.collapsed .search-form:hover {
+  background: var(--color-hover-secondary);
+}
+.sidebar-content .search-form span {
+  color: var(--color-text-placeholder);
+}
+.search-form input {
+  background: none;
+  outline: none;
+  border: none;
+  width: 100%;
+  margin-left: 15px;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+}
+.search-form input::placeholder {
+  color: var(--color-text-placeholder);
+}
+.sidebar-content .menu-list {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  flex-direction: column;
+}
+.menu-list .menu-link {
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding: 12px 15px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  transition: 0.3s ease;
+}
+.menu-link .menu-label {
+  transition: opacity 0.3s ease;
+}
+.sidebar.collapsed .menu-link .menu-label {
+  opacity: 0;
+  pointer-events: none;
+}
+.menu-list .menu-link:is(:hover, .active) {
+  color: #fff;
+  background: var(--color-hover-primary);
+}
+.sidebar .sidebar-footer {
+  padding: 20px 18px;
+  white-space: nowrap;
+  border-top: 1px solid var(--color-border-hr);
+}
+.sidebar-footer .theme-toggle {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  padding: 0 15px;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  transition: 0.3s ease;
+}
+.sidebar-footer .theme-toggle:hover {
+  background: var(--color-hover-secondary);
+}
+.theme-toggle .theme-label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.theme-toggle .theme-label .theme-text {
+  font-size: 1rem;
+  transition: opacity 0.4s 0.2s ease;
+}
+.sidebar.collapsed .theme-toggle :where(.theme-text, .theme-toggle-track) {
+  opacity: 0;
+  width: 0;
+  transition: all 0.2s ease;
+}
+.theme-toggle .theme-toggle-track {
+  height: 24px;
+  width: 48px;
+  border-radius: 999px;
+  margin-left: auto;
+  background: #c3d1ec;
+  position: relative;
+  transition: opacity 0.4s 0.2s ease, background-color 0.3s ease;
+}
+body.dark-theme .theme-toggle-track {
+  background: #695CFE;
+}
+.theme-toggle-track .theme-toggle-indicator {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+body.dark-theme .theme-toggle-indicator {
+  transform: translateX(24px);
+}
+.site-nav {
+  top: 0;
+  display: none;
+  padding: 15px 20px;
+  position: sticky;
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-hr);
+}
+.site-nav .sidebar-toggle {
+  position: unset;
+}
+.container {
+  display: flex;
+}
+.container .main-content {
+  flex: 1;
+  padding: 30px;
+  color: var(--color-text-primary);
+}
+.main-content .page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.main-content .card {
+  border-radius: 8px;
+  padding: 20px;
+  background-color: var(--color-bg-sidebar);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+/* Código de media query responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.6);
+    transition: 0.4s ease;
+  }
+  body:has(.sidebar:not(.collapsed))::before {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  body:has(.sidebar:not(.collapsed)) {
+    overflow: hidden;
+  }
+  .site-nav {
+    display: block;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 20;
+    width: 270px;
+    transition: left 0.4s ease;
+  }
+  .sidebar.collapsed {
+    left: -270px;
+    width: 270px;
+  }
+  .container .main-content {
+    padding: 30px 20px;
+  }
+}
+/* --- ESTILOS PARA LA TARJETA DE BIENVENIDA --- */
+.main-content .welcome-card {
+  border-radius: 12px;
+  padding: 30px;
+  background-color: var(--color-bg-sidebar);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center; /* Centra todo el contenido */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px; /* Espacio entre el logo, título y texto */
+}
+
+.welcome-card .welcome-logo {
+  max-width: 300px; /* Tamaño grande para el logo */
+  margin-bottom: 10px; /* Espacio debajo del logo */
+}
+
+.welcome-card .page-title {
+  margin-bottom: 5px; /* Reduce el margen inferior del título */
+}
+
+.welcome-card .welcome-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 800px; /* Evita que el texto sea demasiado ancho en pantallas grandes */
+}
+
+/* --- AJUSTES RESTANTES (AÑADIR AL FINAL DEL ARCHIVO CSS) --- */
+.main-content .page-title {
+  font-size: 1.75rem; /* Hice el título un poco más grande */
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Sobrescribe el estilo anterior para que no interfiera con la tarjeta */
+.main-content .card {
+  border-radius: 8px;
+  padding: 20px;
+  background-color: var(--color-bg-sidebar);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* --- ESTILOS AÑADIDOS PARA LA VISIBILIDAD DE LAS PÁGINAS --- */
+
+/* Oculta todas las páginas de contenido por defecto */
+.content-page {
+  display: none;
+}
+
+/* Muestra solo la página que tiene la clase 'active' */
+.content-page.active {
+  display: block;
+}
+
+/* --- ESTILOS AÑADIDOS PARA PRODUCTOS Y MODAL --- */
+
+/* Rejilla de Productos */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjeta de Producto */
+.product-card {
+    background-color: var(--color-bg-sidebar);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--color-shadow);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(105, 92, 254, 0.25);
+}
+
+.product-image {
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--color-text-primary);
+}
+
+.product-price {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--color-hover-primary);
+    margin-bottom: 15px;
+}
+
+.product-colors {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.color-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border-hr);
+}
+
+/* Estilos del Modal (Ventana Emergente) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none; /* Cambiado por JS a 'flex' para mostrar */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--color-bg-sidebar);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modal-appear 0.4s ease-out;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--color-text-placeholder);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: var(--color-text-primary);
+}
+
+.modal-image {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.modal-name { margin-bottom: 10px; font-size: 2rem; color: var(--color-text-primary); }
+.modal-price { margin-bottom: 20px; font-size: 1.5rem; color: var(--color-hover-primary); }
+.modal-colors { margin-bottom: 20px; display: flex; gap: 10px; }
+.modal-desc { line-height: 1.6; color: var(--color-text-primary); }
+
+
+/* --- ESTILOS AÑADIDOS PARA PÁGINA DE CONTACTO --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* En pantallas más grandes, se organiza en 2 columnas */
+@media (min-width: 992px) {
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /* El mapa ocupa todo el ancho de la fila inferior */
+    .contact-map-card {
+        grid-column: 1 / -1;
+    }
+}
+
+.contact-info-card, .contact-video-card, .contact-map-card {
+    padding: 25px;
+}
+
+.contact-info-card h2, .contact-video-card h2, .contact-map-card h2 {
+    margin-bottom: 20px;
+}
+
+.contact-info-card p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.social-icons {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a img {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.2s ease;
+}
+
+.social-icons a:hover img {
+    transform: scale(1.15);
+}
+
+.video-container, .map-container {
+    position: relative;
+    padding-bottom: 56.25%; /* Proporción 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.video-container iframe, .map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- ESTILOS ADICIONALES PARA REJILLA DE CARACTERÍSTICAS --- */
+
+/* Ajustes al modal para dar espacio a la nueva sección */
+.modal-content {
+    max-width: 800px; /* Hacemos el modal más ancho */
+    text-align: left; /* Alineamos el texto a la izquierda */
+}
+
+.modal-image {
+    max-height: 300px;
+}
+
+.modal-desc {
+    text-align: left; /* Aseguramos que la descripción esté alineada a la izquierda */
+    margin-top: 20px;
+}
+
+.modal-divider {
+    border: none;
+    height: 1px;
+    background-color: var(--color-border-hr);
+    margin: 25px 0;
+    display: none; /* Oculto por defecto */
+}
+
+/* Rejilla de Características (Features Grid) */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-auto-rows: minmax(180px, auto); /* Ajuste para la altura automática */
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.feature-card {
+    background-color: var(--color-bg-secondary);
+    border-radius: 15px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrar verticalmente */
+    align-items: center; /* Centrar horizontalmente */
+    text-align: center;
+    position: relative;
+}
+
+.feature-card.tall {
+    grid-row: span 2;
+}
+
+.feature-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 10px; /* Añadido un poco de espacio debajo del título */
+}
+
+.feature-image {
+  text-align: center;
+    max-width: 800px; /* Imagen un poco más grande */
+    max-height: 100px; /* Imagen un poco más alta */
+    object-fit: contain;
+    margin-bottom: 0px; /* Espacio debajo de la imagen */
+}
+
+.feature-card.tall .feature-image {
+    max-height: 200px; /* Imagen más grande para la tarjeta alta */
+}
+
+.feature-expand-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 50%;
+    color: var(--color-text-placeholder);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+}
+/* --- ESTILOS AÑADIDOS PARA LA PÁGINA DE OFERTAS --- */
+
+.offer-card {
+    background-color: var(--color-bg-sidebar);
+    border-radius: 12px;
+    border: 2px solid var(--color-hover-primary);
+    box-shadow: 0 8px 16px rgba(105, 92, 254, 0.2);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden; /* Para que la cinta no se salga del borde redondeado */
+}
+
+.offer-badge {
+    position: absolute;
+    top: 15px;
+    left: -35px;
+    background-color: var(--color-hover-primary);
+    color: #fff;
+    padding: 8px 40px;
+    font-weight: bold;
+    transform: rotate(-45deg);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    font-size: 0.9rem;
+}
+
+.offer-prices {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 15px;
+}
+
+.old-price {
+    font-size: 1.1rem;
+    color: var(--color-text-placeholder);
+    text-decoration: line-through;
+}
+
+.new-price {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-hover-primary);
+}
+
+.offer-description {
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
+    line-height: 1.5;
+}
